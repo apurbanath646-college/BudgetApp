@@ -127,19 +127,19 @@ class _LearnPageState extends State<LearnPage> {
 
     switch (completedSections) {
       case 0:
-        return 'Financial Rookie';
+        return 'Rupee Rookie';
       case 1:
-        return 'Cash Trooper';
+        return 'Treasure Trooper';
       case 2:
-        return 'Currency Deputy';
+        return 'Dollar Deputy';
       case 3:
         return 'Money Marshal';
       case 4:
-        return 'Finance Captain';
+        return 'Currency Captain';
       case 5:
-        return 'Financial Master';
+        return 'Generational-Wealth General';
       default:
-        return 'Financial Rookie';
+        return 'Rupee Rookie';
     }
   }
 
