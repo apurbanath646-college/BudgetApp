@@ -32,7 +32,6 @@ class _HomePageState extends State<HomePage> {
 
   final List<Widget> pages = const [
     LearnPage(),
-    ProgressPage(),
     ProfilePage(),
     TrackerPage(),
   ];
@@ -59,10 +58,6 @@ class _HomePageState extends State<HomePage> {
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
             label: 'Learn',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.bar_chart),
-            label: 'Progress',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
@@ -575,40 +570,6 @@ class _LearnPageState extends State<LearnPage> {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-// =====================================================
-// PROGRESS PAGE
-// =====================================================
-
-class ProgressPage extends StatelessWidget {
-  const ProgressPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'Progress',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-      ),
-
-      body: const Center(
-        child: Text(
-          'Your Progress',
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-          ),
         ),
       ),
     );
