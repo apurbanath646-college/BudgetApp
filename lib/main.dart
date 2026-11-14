@@ -16,9 +16,9 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// =====================
+// =====================================================
 // MAIN APP
-// =====================
+// =====================================================
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -78,68 +78,189 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-// =====================
+// =====================================================
 // LEARN PAGE
-// =====================
+// =====================================================
 
-class LearnPage extends StatelessWidget {
+class LearnPage extends StatefulWidget {
   const LearnPage({super.key});
 
   @override
+  State<LearnPage> createState() => _LearnPageState();
+}
+
+class _LearnPageState extends State<LearnPage> {
+  int totalXP = 0;
+
+  // Number of completed lessons in each section.
+  List<int> completedLessons = [
+    0, // Money Basics
+    0, // Budgeting
+    0, // Saving
+    0, // Credit
+    0, // Investing
+  ];
+
+  final List<String> sectionNames = [
+    'Money Basics',
+    'Budgeting',
+    'Saving',
+    'Credit',
+    'Investing',
+  ];
+
+  final List<IconData> sectionIcons = [
+    Icons.account_balance_wallet,
+    Icons.pie_chart,
+    Icons.savings,
+    Icons.credit_card,
+    Icons.trending_up,
+  ];
+
+  // =====================================================
+  // RANK SYSTEM
+  // =====================================================
+
+  String getRank() {
+    int completedSections = 0;
+
+    for (int lessons in completedLessons) {
+      if (lessons == 10) {
+        completedSections++;
+      }
+    }
+
+    switch (completedSections) {
+      case 0:
+        return 'Financial Rookie';
+      case 1:
+        return 'Cash Trooper';
+      case 2:
+        return 'Currency Deputy';
+      case 3:
+        return 'Money Marshal';
+      case 4:
+        return 'Finance Captain';
+      case 5:
+        return 'Financial Master';
+      default:
+        return 'Financial Rookie';
+    }
+  }
+
+  // =====================================================
+  // COMPLETE LESSON
+  // =====================================================
+
+  void completeLesson(int sectionIndex, int lessonIndex) {
+    setState(() {
+      // Don't give XP twice for the same lesson.
+      if (lessonIndex < completedLessons[sectionIndex]) {
+        return;
+      }
+
+      // Only allow the next lesson to be completed.
+      if (lessonIndex == completedLessons[sectionIndex]) {
+        completedLessons[sectionIndex]++;
+        totalXP += 10;
+      }
+    });
+  }
+
+  // =====================================================
+  // BUILD
+  // =====================================================
+
+  @override
   Widget build(BuildContext context) {
+    int completedSectionCount = completedLessons
+        .where((lessons) => lessons == 10)
+        .length;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
           'JACT',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+          ),
         ),
+
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
-        actions: const [
-          Icon(Icons.local_fire_department),
-          SizedBox(width: 20),
-          Text('0'),
-          SizedBox(width: 15),
+
+        actions: [
+          const Icon(Icons.local_fire_department),
+          const SizedBox(width: 8),
+
+          Text(
+            '$totalXP XP',
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(width: 20),
         ],
       ),
 
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(20),
+
           child: Column(
             children: [
-              // Progress
+              // =================================================
+              // RANK CARD
+              // =================================================
+
               Container(
+                width: double.infinity,
                 padding: const EdgeInsets.all(20),
+
                 decoration: BoxDecoration(
                   color: Colors.black,
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: const Column(
+
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+
                   children: [
                     Text(
-                      'Financial Rookie',
-                      style: TextStyle(
+                      getRank(),
+                      style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 20,
+                        fontSize: 22,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
 
-                    SizedBox(height: 10),
+                    const SizedBox(height: 8),
 
                     Text(
-                      '0 XP',
-                      style: TextStyle(color: Colors.white70),
+                      '$totalXP XP',
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 16,
+                      ),
                     ),
 
-                    SizedBox(height: 15),
+                    const SizedBox(height: 15),
 
                     LinearProgressIndicator(
-                      value: 0.0,
+                      value: completedSectionCount / 5,
                       backgroundColor: Colors.white30,
                       color: Colors.white,
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    Text(
+                      '$completedSectionCount / 5 sections completed',
+                      style: const TextStyle(
+                        color: Colors.white70,
+                      ),
                     ),
                   ],
                 ),
@@ -147,46 +268,44 @@ class LearnPage extends StatelessWidget {
 
               const SizedBox(height: 30),
 
-              const Text(
-                'Learn Finance',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
+              const Align(
+                alignment: Alignment.centerLeft,
+
+                child: Text(
+                  'Learn Finance',
+                  style: TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 10),
 
-              // Lessons
-              lesson(
-                Icons.account_balance_wallet,
-                'Money Basics',
-                true,
+              const Align(
+                alignment: Alignment.centerLeft,
+
+                child: Text(
+                  'Complete each lesson to continue your journey.',
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontSize: 15,
+                  ),
+                ),
               ),
 
-              lesson(
-                Icons.pie_chart,
-                'Budgeting',
-                true,
-              ),
+              const SizedBox(height: 25),
 
-              lesson(
-                Icons.savings,
-                'Saving',
-                false,
-              ),
+              // =================================================
+              // TIMELINE
+              // =================================================
 
-              lesson(
-                Icons.credit_card,
-                'Credit',
-                false,
-              ),
-
-              lesson(
-                Icons.trending_up,
-                'Investing',
-                false,
-              ),
+              for (int i = 0; i < sectionNames.length; i++)
+                buildSection(
+                  i,
+                  sectionNames[i],
+                  sectionIcons[i],
+                ),
             ],
           ),
         ),
@@ -194,47 +313,277 @@ class LearnPage extends StatelessWidget {
     );
   }
 
-  static Widget lesson(
-    IconData icon,
+  // =====================================================
+  // SECTION
+  // =====================================================
+
+  Widget buildSection(
+    int sectionIndex,
     String title,
-    bool unlocked,
+    IconData icon,
   ) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 15),
-      padding: const EdgeInsets.all(18),
+    int completed = completedLessons[sectionIndex];
 
-      decoration: BoxDecoration(
-        color: unlocked ? Colors.black : Colors.grey.shade200,
-        borderRadius: BorderRadius.circular(18),
-      ),
+    bool sectionCompleted = completed == 10;
 
-      child: Row(
-        children: [
-          Icon(
-            unlocked ? icon : Icons.lock,
-            color: unlocked ? Colors.white : Colors.grey,
-            size: 30,
-          ),
+    // First section is unlocked.
+    // Other sections unlock when the previous section is completed.
+    bool unlocked = sectionIndex == 0 ||
+        completedLessons[sectionIndex - 1] == 10;
 
-          const SizedBox(width: 20),
+    return Column(
+      children: [
+        // Timeline line
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
 
-          Text(
-            title,
-            style: TextStyle(
-              color: unlocked ? Colors.white : Colors.grey,
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+          children: [
+            // =================================================
+            // TIMELINE ICON
+            // =================================================
+
+            Column(
+              children: [
+                Container(
+                  width: 55,
+                  height: 55,
+
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+
+                    color: sectionCompleted
+                        ? Colors.green
+                        : unlocked
+                            ? Colors.black
+                            : Colors.grey.shade300,
+                  ),
+
+                  child: Icon(
+                    sectionCompleted
+                        ? Icons.check
+                        : icon,
+
+                    color: sectionCompleted || unlocked
+                        ? Colors.white
+                        : Colors.grey,
+
+                    size: 26,
+                  ),
+                ),
+
+                // Vertical timeline line
+                if (sectionIndex < sectionNames.length - 1)
+                  Container(
+                    width: 4,
+                    height: 400,
+                    color: sectionCompleted
+                        ? Colors.green
+                        : Colors.grey.shade300,
+                  ),
+              ],
             ),
-          ),
-        ],
+
+            const SizedBox(width: 18),
+
+            // =================================================
+            // SECTION CONTENT
+            // =================================================
+
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+
+                children: [
+                  Text(
+                    title,
+
+                    style: TextStyle(
+                      fontSize: 21,
+                      fontWeight: FontWeight.bold,
+
+                      color: unlocked
+                          ? Colors.black
+                          : Colors.grey,
+                    ),
+                  ),
+
+                  const SizedBox(height: 5),
+
+                  if (sectionCompleted)
+                    const Text(
+                      'Section Completed!',
+                      style: TextStyle(
+                        color: Colors.green,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    )
+                  else if (!unlocked)
+                    const Text(
+                      'Complete the previous section to unlock.',
+                      style: TextStyle(
+                        color: Colors.grey,
+                      ),
+                    )
+                  else
+                    Text(
+                      '$completed / 10 lessons completed',
+                      style: const TextStyle(
+                        color: Colors.grey,
+                      ),
+                    ),
+
+                  const SizedBox(height: 15),
+
+                  // =================================================
+                  // LESSONS
+                  // =================================================
+
+                  if (unlocked)
+                    for (int lesson = 0; lesson < 10; lesson++)
+                      buildLesson(
+                        sectionIndex,
+                        lesson,
+                      ),
+
+                  const SizedBox(height: 25),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  // =====================================================
+  // INDIVIDUAL LESSON
+  // =====================================================
+
+  Widget buildLesson(
+    int sectionIndex,
+    int lessonIndex,
+  ) {
+    int completed = completedLessons[sectionIndex];
+
+    bool isCompleted = lessonIndex < completed;
+
+    bool isNextLesson = lessonIndex == completed;
+
+    bool isLocked = lessonIndex > completed;
+
+    return GestureDetector(
+      onTap: isNextLesson
+          ? () {
+              completeLesson(
+                sectionIndex,
+                lessonIndex,
+              );
+            }
+          : null,
+
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 10),
+
+        padding: const EdgeInsets.all(15),
+
+        decoration: BoxDecoration(
+          color: isCompleted
+              ? Colors.green.shade100
+              : isNextLesson
+                  ? Colors.black
+                  : Colors.grey.shade200,
+
+          borderRadius: BorderRadius.circular(15),
+
+          border: isNextLesson
+              ? Border.all(
+                  color: Colors.black,
+                  width: 2,
+                )
+              : null,
+        ),
+
+        child: Row(
+          children: [
+            // Lesson number / status
+            Container(
+              width: 35,
+              height: 35,
+
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+
+                color: isCompleted
+                    ? Colors.green
+                    : isNextLesson
+                        ? Colors.white
+                        : Colors.grey.shade300,
+              ),
+
+              child: Center(
+                child: isCompleted
+                    ? const Icon(
+                        Icons.check,
+                        color: Colors.white,
+                        size: 20,
+                      )
+                    : isLocked
+                        ? const Icon(
+                            Icons.lock,
+                            color: Colors.grey,
+                            size: 17,
+                          )
+                        : Text(
+                            '${lessonIndex + 1}',
+                            style: const TextStyle(
+                              color: Colors.black,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+              ),
+            ),
+
+            const SizedBox(width: 15),
+
+            // Lesson title
+            Expanded(
+              child: Text(
+                'Lesson ${lessonIndex + 1}',
+                style: TextStyle(
+                  color: isNextLesson
+                      ? Colors.white
+                      : isLocked
+                          ? Colors.grey
+                          : Colors.black,
+
+                  fontWeight: FontWeight.bold,
+
+                  fontSize: 16,
+                ),
+              ),
+            ),
+
+            // XP
+            Text(
+              '+10 XP',
+              style: TextStyle(
+                color: isNextLesson
+                    ? Colors.white70
+                    : Colors.grey,
+                fontSize: 13,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-// =====================
+// =====================================================
 // PROGRESS PAGE
-// =====================
+// =====================================================
 
 class ProgressPage extends StatelessWidget {
   const ProgressPage({super.key});
@@ -245,7 +594,9 @@ class ProgressPage extends StatelessWidget {
       appBar: AppBar(
         title: const Text(
           'Progress',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+          ),
         ),
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
@@ -264,9 +615,9 @@ class ProgressPage extends StatelessWidget {
   }
 }
 
-// =====================
+// =====================================================
 // PROFILE PAGE
-// =====================
+// =====================================================
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -277,7 +628,9 @@ class ProfilePage extends StatelessWidget {
       appBar: AppBar(
         title: const Text(
           'Profile',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+          ),
         ),
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
@@ -296,9 +649,9 @@ class ProfilePage extends StatelessWidget {
   }
 }
 
-// =====================
+// =====================================================
 // TRACKER PAGE
-// =====================
+// =====================================================
 
 class TrackerPage extends StatelessWidget {
   const TrackerPage({super.key});
@@ -309,7 +662,9 @@ class TrackerPage extends StatelessWidget {
       appBar: AppBar(
         title: const Text(
           'Tracker',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+          ),
         ),
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
